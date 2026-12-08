@@ -91,7 +91,7 @@ Page {
                 color: addRow.pressed ? Theme.foreground : "transparent"
                 border.color: Theme.foreground
                 border.width: 2
-                Icon { anchors.centerIn: parent; name: "add"; size: 18 }
+                Icon { anchors.centerIn: parent; name: "add"; size: 18; color: addRow.pressed ? Theme.background : Theme.foreground }
             }
             Text {
                 anchors.left: ring.right
