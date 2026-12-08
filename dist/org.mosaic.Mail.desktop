@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Email
+Name[en]=Email
+Comment=Ler e enviar emails
+Comment[en]=Read and send email
+Exec=mosaic-mail %u
+Icon=/usr/share/mosaic/qml/Mosaic/Controls/icons/mail.svg
+Categories=Network;Email;
+MimeType=x-scheme-handler/mailto;
