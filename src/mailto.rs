@@ -1,5 +1,6 @@
 //! Links `mailto:` (RFC 6068), como o app Pessoas abre com `xdg-open`:
-//! destinatários, cc, bcc, assunto e corpo viram um rascunho.
+//! destinatários, cc, bcc, assunto, corpo e anexos (`attach=`, para outros
+//! apps compartilharem arquivos) viram um rascunho.
 
 use crate::draft::Draft;
 use crate::text::percent_decode;
@@ -38,6 +39,8 @@ fn apply_field(draft: &mut Draft, to: &mut Vec<String>, key: &str, value: &str) 
         "subject" => draft.subject = value.to_string(),
         "body" => draft.body = value.replace("\r\n", "\n"),
         "in-reply-to" => draft.in_reply_to = value.trim().trim_matches(['<', '>']).to_string(),
+        // A file another app shares (Fotos: "compartilhar"), a path or file:// URL.
+        "attach" | "attachment" => draft.attachments.push(value.trim_start_matches("file://").to_string()),
         _ => {}
     }
 }
@@ -51,6 +54,13 @@ pub fn find_mailto_arg<I: IntoIterator<Item = String>>(args: I) -> Option<String
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn attachments_from_other_apps() {
+        let draft = parse_mailto("mailto:?attach=%2Fhome%2Fana%2FImagens%2Fpraia.jpg&attachment=file%3A%2F%2F%2Ftmp%2Fa%20b.png").unwrap();
+        assert_eq!(draft.attachments, vec!["/home/ana/Imagens/praia.jpg".to_string(), "/tmp/a b.png".to_string()]);
+        assert_eq!(draft.to, "");
+    }
 
     #[test]
     fn plain_address() {

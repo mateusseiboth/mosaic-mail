@@ -63,7 +63,7 @@ The password is stored with the session's **Secret Service** (`org.freedesktop.s
 
 ## Opening from other apps
 
-`mosaic-mail mailto:ana@exemplo.com.br?subject=Oi&body=...` opens the compose page filled in (RFC 6068: several addresses separated by commas, `to`, `cc`, `bcc`, `subject`, `body`, percent-encoded UTF-8; a `+` stays a `+`). The `.desktop` file registers `x-scheme-handler/mailto`, so the People app's `xdg-open mailto:…` lands here.
+`mosaic-mail mailto:ana@exemplo.com.br?subject=Oi&body=...` opens the compose page filled in (RFC 6068: several addresses separated by commas, `to`, `cc`, `bcc`, `subject`, `body`, percent-encoded UTF-8; a `+` stays a `+`), plus `attach=` (or `attachment=`) with a path or `file://` URL for each file another app shares (Fotos uses it). The `.desktop` file registers `x-scheme-handler/mailto`, so the People app's `xdg-open mailto:…` lands here.
 
 Part of Mosaic — see [mosaic-shell](https://github.com/mateusseiboth/mosaic-shell), [mosaic-controls](https://github.com/mateusseiboth/mosaic-controls), [mosaic-people](https://github.com/mateusseiboth/mosaic-people) and [mosaic-messaging](https://github.com/mateusseiboth/mosaic-messaging).
 
